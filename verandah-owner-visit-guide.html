@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verandah Properties — Visiting Your Property</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal:#008C82; --teal-deep:#066b63;
+    --gold:#D4AF50; --gold-soft:#e9d9a8;
+    --charcoal:#1A1A1A; --ink:#34322d; --muted:#6c6a63;
+    --paper:#FBFAF7; --soft:#f2efe7; --line:#e6e1d6;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--soft);color:var(--ink);font-family:'Jost',sans-serif;line-height:1.68;-webkit-font-smoothing:antialiased;padding:36px 16px;}
+  .sheet{max-width:840px;margin:0 auto;background:var(--paper);border:1px solid var(--line);box-shadow:0 22px 60px rgba(26,26,26,.10);overflow:hidden;}
+
+  .masthead{background:var(--charcoal);color:#fff;padding:26px 48px 24px;position:relative;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+  .masthead::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--teal) 0%,var(--teal) 62%,var(--gold) 62%,var(--gold) 100%);}
+  .brand{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:27px;letter-spacing:.5px;line-height:1;}
+  .brand .pm{color:var(--gold);}
+  .tagline{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#bdbbb4;font-weight:300;text-align:right;}
+
+  .hero{padding:48px 48px 38px;border-bottom:1px solid var(--line);}
+  .eyebrow{font-size:11px;letter-spacing:3.5px;text-transform:uppercase;color:var(--teal-deep);font-weight:500;display:flex;align-items:center;gap:11px;}
+  .eyebrow::before{content:"";width:30px;height:2px;background:var(--gold);display:inline-block;}
+  h1{font-family:'Cormorant Garamond',serif;font-weight:600;color:var(--charcoal);font-size:46px;line-height:1.05;margin:16px 0 16px;}
+  .hero .lede{font-size:16.5px;color:var(--muted);max-width:62ch;margin:0;}
+  .hero .lede b{color:var(--ink);font-weight:500;}
+
+  section{padding:38px 48px;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px;}
+  h2{font-family:'Cormorant Garamond',serif;font-weight:600;color:var(--teal-deep);font-size:31px;line-height:1.12;margin:0 0 14px;}
+  p{margin:0 0 15px;font-size:15.5px;}
+  p:last-child{margin-bottom:0;}
+  em{color:var(--teal-deep);font-style:italic;}
+  .intro{color:var(--muted);font-size:16px;}
+
+  .feature{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);padding:22px 26px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.4;color:var(--charcoal);}
+
+  /* two-scenario cards */
+  .scn{background:#fff;border:1px solid var(--line);padding:24px 26px;margin-top:16px;}
+  .scn.vac{border-top:3px solid var(--gold);}
+  .scn.occ{border-top:3px solid var(--teal);}
+  .scn .head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+  .scn .name{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:23px;color:var(--charcoal);}
+  .scn .lead-time{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--teal-deep);font-weight:600;background:var(--soft);padding:5px 12px;border-radius:30px;}
+  .scn p{font-size:14.5px;margin:0 0 12px;}
+  .scn p:last-child{margin-bottom:0;}
+
+  .options{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;}
+  .opt{flex:1 1 240px;background:var(--soft);border:1px solid var(--line);padding:16px 18px;}
+  .opt .ot{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--teal-deep);font-weight:600;margin-bottom:4px;}
+  .opt .oc{font-family:'Jost',sans-serif;font-size:13px;color:var(--ink);}
+  .opt .price{display:inline-block;margin-top:8px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--charcoal);font-weight:600;}
+
+  .arrange{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;}
+  .ar{flex:1 1 220px;background:#fff;border:1px solid var(--line);padding:16px 18px;}
+  .ar .k{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:4px;}
+  .ar .v{font-size:14px;color:var(--ink);}
+  .ar .v b{color:var(--charcoal);font-weight:600;}
+
+  .close{background:var(--charcoal);color:#f0eee8;text-align:center;padding:46px 48px;}
+  .close .kicker{color:var(--gold);}
+  .close blockquote{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:26px;line-height:1.32;color:#fff;margin:6px auto 0;max-width:40ch;}
+  .close blockquote .g{color:var(--gold-soft);font-style:italic;}
+
+  footer{padding:18px 48px 24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:#9a988f;background:var(--paper);}
+  footer .g{color:var(--teal-deep);font-weight:500;}
+
+  @media print{body{background:#fff;padding:0;}.sheet{box-shadow:none;border:none;max-width:none;}}
+  @media(max-width:620px){
+    .masthead,.hero,section,.close,footer{padding-left:24px;padding-right:24px;}
+    h1{font-size:34px;}h2{font-size:26px;}.tagline{text-align:left;}.close blockquote{font-size:22px;}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="masthead">
+    <div class="brand">Verandah <span class="pm">Properties</span></div>
+    <div class="tagline">Curating Lake Nona's<br>Finest Rental Portfolio</div>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">An Owner's Guide</div>
+    <h1>Visiting Your Property</h1>
+    <p class="lede">Your property is far more than a line on a statement — it's <b>your investment</b>, and at the very same time it's <b>someone's home</b>. We'd love to help you stay close to it, and this short guide explains how visits work, so that whenever you'd like to see it, we can make the experience smooth, respectful, and easy to arrange.</p>
+  </div>
+
+  <section>
+    <div class="kicker">The Heart of It</div>
+    <h2>A special investment — and a home</h2>
+    <p>Whether you've owned your property for years or have never set foot inside it, we completely understand the pull to see it for yourself. We welcome that connection — staying engaged with your investment is a good thing.</p>
+    <div class="feature">We ask just one thing in return: that together we hold the same care for the family living there as we do for the value of your investment.</div>
+    <p style="margin-top:15px;">That balance — protecting your asset while honoring someone's home — is what shapes everything that follows. It's also, quite simply, what keeps excellent residents in place and your investment performing.</p>
+  </section>
+
+  <section>
+    <div class="kicker">You're Always in the Loop</div>
+    <h2>How we keep you connected — anytime</h2>
+    <p>You never have to be on-site to know your property is being cared for beautifully. We confirm the quality of every project and keep you informed through clear <em>video and photo documentation</em>, walkthroughs with our trusted vendors, and the daily oversight that is the core of active management.</p>
+    <p>If you'd ever like to see how a completed project turned out, simply ask — we're glad to send you a full visual record, usually within a day or two. For most owners, this is all they ever need, and it's always free.</p>
+  </section>
+
+  <section>
+    <div class="kicker">When You'd Like to Be There</div>
+    <h2>Seeing it in person</h2>
+    <p class="intro">Sometimes you simply want to be there — you're coming into town, or you'd like to take it in with your own eyes. We're happy to arrange that. How we do it depends on one thing: whether your property is currently vacant or occupied.</p>
+
+    <div class="scn vac">
+      <div class="head"><span class="name">🔑 If the property is vacant</span><span class="lead-time">1 week notice</span></div>
+      <p>This is the simplest visit to arrange. With no resident to coordinate around, we focus on access and timing. We ask for a minimum of one week's notice — not because the property isn't ready, but because arranging a visit is a dedicated task for a team working every day across many moving pieces. A week lets us set the schedule and do it properly.</p>
+    </div>
+
+    <div class="scn occ">
+      <div class="head"><span class="name">🏠 If the property is occupied</span><span class="lead-time">3 weeks notice</span></div>
+      <p>This is where we ask for your patience and partnership. When someone lives in the home, a visit means coordinating three separate calendars — yours, ours, and your tenant's — and the tenant carries the most. They have jobs, routines, and a life that doesn't pause for a visit to their own home. Florida law also protects their right to <em>quiet enjoyment</em> and to proper notice before anyone enters.</p>
+      <p>For all of these reasons, we ask for a minimum of three weeks' notice for an occupied-property visit, and we coordinate it as a special, non-standard service. There are two easy ways to do it:</p>
+      <div class="options">
+        <div class="opt">
+          <div class="ot">A coordinated in-person visit</div>
+          <div class="oc">Arranged and accompanied by your Client Experience team, with proper notice to your tenant.</div>
+          <div class="price">$200 · billed like any special request</div>
+        </div>
+        <div class="opt">
+          <div class="ot">A focused professional inspection</div>
+          <div class="oc">Our inspection company documents exactly what you'd like to see — often the simpler route, with no disruption to your tenant.</div>
+          <div class="price">~$200 · current 2026 rate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">Making It Happen</div>
+    <h2>How to arrange a visit</h2>
+    <p>Whenever you'd like to come by, just reach out to your Client Experience team. Megan Fairchild coordinates all owner visits and will find dates that work for everyone involved.</p>
+    <div class="arrange">
+      <div class="ar"><div class="k">When</div><div class="v">Monday–Friday, business hours. We reserve weekends as time for our team to recharge.</div></div>
+      <div class="ar"><div class="k">Where</div><div class="v">Our <b>Lake Nona</b> or <b>Baldwin Park</b> office, or at the property when it's vacant or your tenant has been properly noticed.</div></div>
+      <div class="ar"><div class="k">Heads-up</div><div class="v">We'll always confirm the details with you in advance, so there are no surprises on either side.</div></div>
+    </div>
+  </section>
+
+  <div class="close">
+    <div class="kicker">Our Promise</div>
+    <blockquote>None of this is about keeping you at arm's length from your investment — it's the opposite. <span class="g">The same care that makes us thoughtful about a tenant's home is exactly what protects your asset.</span> Just say the word, and we'll show you.</blockquote>
+  </div>
+
+  <footer>
+    <span>Verandah Properties, LLC</span>
+    <span class="g">The marriage, not the sprint.</span>
+  </footer>
+
+</div>
+</body>
+</html>
